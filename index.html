@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Letter Creator</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            padding:20px;
+        }
+        .container{
+            max-width:700px;
+            margin:auto;
+            background:#fff;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+        input, textarea{
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+        }
+        button{
+            background:#007BFF;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            cursor:pointer;
+            border-radius:5px;
+        }
+        #output{
+            margin-top:20px;
+            border:1px solid #ccc;
+            padding:15px;
+            white-space:pre-wrap;
+            background:#fafafa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Auto Letter Creator</h2>
+
+    <label>Your Name</label>
+    <input type="text" id="name">
+
+    <label>Recipient</label>
+    <input type="text" id="recipient">
+
+    <label>Subject</label>
+    <input type="text" id="subject">
+
+    <label>Reason</label>
+    <textarea id="reason"></textarea>
+
+    <button onclick="generateLetter()">Generate Letter</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+function generateLetter() {
+    const name = document.getElementById("name").value;
+    const recipient = document.getElementById("recipient").value;
+    const subject = document.getElementById("subject").value;
+    const reason = document.getElementById("reason").value;
+
+    const today = new Date().toLocaleDateString();
+
+    const letter = `Date: ${today}
+
+To,
+${recipient}
+
+Subject: ${subject}
+
+Dear Sir/Madam,
+
+I, ${name}, would like to inform you that ${reason}.
+
+Kindly consider my request.
+
+Thank you.
+
+Yours faithfully,
+${name}`;
+
+    document.getElementById("output").textContent = letter;
+}
+</script>
+
+</body>
+  </html>
